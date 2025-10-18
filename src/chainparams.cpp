@@ -21,7 +21,7 @@ static void SolveForGenesis(CBlock& block)
     while (UintToArith256(block.GetPoWHash()) > powLimit) {
         ++block.nNonce;
     }
-    LogPrintf("%s\n", block.ToString());
+    printf("%s\n", block.ToString().c_str());
 }
 
 static CBlock CreateGenesisBlock(const char* pszTimestamp, const CScript& genesisOutputScript, uint32_t nTime, uint32_t nNonce, uint32_t nBits, int32_t nVersion, const CAmount& genesisReward)
